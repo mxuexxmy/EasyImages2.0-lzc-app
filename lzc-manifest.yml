@@ -1,0 +1,29 @@
+lzc-sdk-version: "0.1"
+name: 简单图床
+package: xyz.mxue.easyimage
+version: 0.0.1
+description: 简单图床 - 一款功能强大无数据库的图床 2.0版
+homepage: https://github.com/icret/EasyImages2.0
+author: icret
+application:
+  subdomain: easyimage
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://easyimage.xyz.mxue.easyimage.lzcapp:80/
+  public_path:
+    - /      
+services:
+  easyimage:
+    image: registry.lazycat.cloud/mxuexxmy/ddsderek/easyimage:c3223da431dd8034
+    environment:
+      - TZ=Asia/Shanghai
+      - PUID=1000
+      - PGID=1000
+      - DEBUG=false
+    binds:
+      - /lzcapp/var/config:/app/web/config
+      - /lzcapp/var/i:/app/web/i

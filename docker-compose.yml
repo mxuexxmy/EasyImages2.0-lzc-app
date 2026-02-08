@@ -1,0 +1,14 @@
+services:
+  easyimage:
+    image: ddsderek/easyimage:latest
+    container_name: easyimage
+    ports:
+      - '9080:80'
+    environment:
+      - TZ=Asia/Shanghai
+      - PUID=1000
+      - PGID=1000
+      - DEBUG=false
+    volumes:
+      - './easyimage/config:/app/web/config'
+      - './easyimage/i:/app/web/i'

@@ -1,0 +1,32 @@
+{
+  "name": "简单图床",
+  "package": "xyz.mxue.easyimage",
+  "description": "简单图床 - 一款功能强大无数据库的图床 2.0版",
+  "homepage": "https://github.com/icret/EasyImages2.0",
+  "author": "icret",
+  "app_features": [],
+  "subdomain": "easyimage",
+  "version": "0.0.1",
+  "iconPath": "icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "easyimage_9080_80": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_ddsderek_easyimage_latest": {
+    "originalImage": "ddsderek/easyimage:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/ddsderek/easyimage:c3223da431dd8034",
+    "timestamp": "2025-02-21T14:16:41.279Z"
+  },
+  "easyimage_volume_/app/web/config_action": "emptyDir",
+  "easyimage_volume_/app/web/config_location": "app_data",
+  "easyimage_volume_/app/web/i_action": "emptyDir",
+  "easyimage_volume_/app/web/i_location": "app_data"
+}
